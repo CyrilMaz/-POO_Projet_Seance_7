@@ -13,6 +13,7 @@ public class MainMenu {
         
         // boolean BOOL_DisplayMainMenu = true; // il n'y a pas besoin de faire une boucle pour l'affichage, puisque chaques actions de tous les menus dirigent vers un autre menu.
         // while (BOOL_DisplayMainMenu) {
+        System.out.println("");
         System.out.println("=== MENU PRINCIPAL ===");
         System.out.println("1. Commencer ou charger une partie existante");
         System.out.println("2. Mon équipe");
