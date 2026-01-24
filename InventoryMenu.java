@@ -1,60 +1,103 @@
 /*##############################################################################
   # JAVA ARENA - Fichier InventoryMenu : permet l'affichage du menu inventaire #
   ##############################################################################*/
+import java.util.Map;
 import java.util.Scanner;
-public class InventoryMenu {
-    // constructeur
-    public InventoryMenu() {
-        DisplayInventoryMenu();
-    }
 
-    // méthode pour afficher le menu de l'inventaire
-    public void DisplayInventoryMenu() {
-        Scanner scanner = new Scanner(System.in);
-        // boolean BOOL_DisplayInventoryMenu = true; // il n'y a pas besoin de faire une boucle pour l'affichage, puisque chaques actions de tous les menus dirigent vers un autre menu.
-        // while (BOOL_DisplayInventoryMenu) {
+public class InventoryMenu {
+    // Constructeur par défaut : invite à appeler la méthode prenant un Player
+    public InventoryMenu() {}
+
+    // Affiche le menu d'inventaire pour un joueur donné. Scanner partagé passé depuis Main.
+    public void DisplayInventoryMenu(Player player, Scanner scanner) {
+        if (player == null || scanner == null) {
+            System.out.println("Erreur: player ou scanner manquant.");
+            return;
+        }
+
         System.out.println("");
         System.out.println("=== MENU DE L'INVENTAIRE ===");
-        System.out.println("1. Utiliser l'objet 1");
-        System.out.println("2. Utiliser l'objet 2");
-        System.out.println("3. Utiliser l'objet 3");
-        System.out.println("4. Retour au menu du joueur");
-        System.out.print("Choisissez une option: ");
-        
-        int choice = scanner.nextInt();
-        
-        switch (choice) {
-            // 1. utilisation de l'objet 1
-            case 1:
-                System.out.println("Utilisation de l'objet 1...");
-                // Logique pour utiliser l'objet 1
-                // BOOL_DisplayInventoryMenu = false;
-                break;
 
-            // 2. utilisation de l'objet 2
-            case 2:
-                System.out.println("Utilisation de l'objet 2...");
-                // Logique pour utiliser l'objet 2
-                // BOOL_DisplayInventoryMenu = false;
-                break;
-                
-            // 3. utilisation de l'objet 3
-            case 3:
-                System.out.println("Utilisation de l'objet 3...");
-                // BOOL_DisplayInventoryMenu = false;
-                break;
-
-            // 4. Retour au menu principal
-            case 4:
-                System.out.println("Retour au menu du joueur...");
-                // BOOL_DisplayInventoryMenu = false;
-                break;
-
-
-            default:
-                System.out.println("Option invalide, veuillez réessayer");
+        // Affiche l'inventaire
+        Map<String,Integer> inv = player.getInventory();
+        if (inv.isEmpty()) {
+            System.out.println("Inventaire vide.");
+            return;
         }
-        scanner.close();
+
+        java.util.List<String> items = new java.util.ArrayList<>(inv.keySet());
+        for (int idx = 0; idx < items.size(); idx++) {
+            String key = items.get(idx);
+            System.out.println((idx + 1) + ". " + key + " x" + inv.get(key));
+        }
+        int backOption = items.size() + 1;
+        System.out.println(backOption + ". Retour au menu du joueur");
+
+        System.out.print("Choisissez un objet: ");
+        String line = scanner.nextLine().trim();
+        int choiceNum;
+        try {
+            choiceNum = Integer.parseInt(line);
+        } catch (NumberFormatException ex) {
+            System.out.println("Entrée invalide.");
+            DisplayInventoryMenu(player, scanner);
+            return;
+        }
+
+        if (choiceNum == backOption) {
+            System.out.println("Retour au menu du joueur...");
+            PlayerMenu playerMenu = new PlayerMenu();
+            return;
+        }
+        if (choiceNum < 1 || choiceNum > items.size()) {
+            System.out.println("Choix invalide.");
+            DisplayInventoryMenu(player, scanner);
+            return;
+        }
+
+        String selectedItem = items.get(choiceNum - 1);
+        int available = inv.getOrDefault(selectedItem, 0);
+        if (available <= 0) {
+            System.out.println("Vous n'avez plus de '" + selectedItem + "'.");
+            DisplayInventoryMenu(player, scanner);
+            return;
+        }
+
+        // montrer l'équipe et demander la cible
+        java.util.List<Monsters> team = player.getTeam();
+        System.out.println("");
+        System.out.println("Sélectionnez un monstre cible (1-" + team.size() + ") : ");
+        for (int idx = 0; idx < team.size(); idx++) {
+            Monsters m = team.get(idx);
+            System.out.println((idx + 1) + ". " + m.getName() + " - HP: " + m.getHp() + "/" + m.getMaxHp());
+        }
+
+        System.out.print("Choisissez le numéro du monstre cible: ");
+        int target;
+        try {
+            target = Integer.parseInt(scanner.nextLine().trim()) - 1;
+        } catch (NumberFormatException ex) {
+            System.out.println("Index invalide.");
+            DisplayInventoryMenu(player, scanner);
+            return;
+        }
+
+        if (target < 0 || target >= team.size()) {
+            System.out.println("Index de cible invalide.");
+            DisplayInventoryMenu(player, scanner);
+            return;
+        }
+
+        boolean result = player.useItemOnTeam(selectedItem, target);
+        if (result) {
+            System.out.println("Objet utilisé avec succès. Retour au menu principal...");
+            MainMenu.DisplayMainMenu();
+            return;
+        } else {
+            System.out.println("Échec de l'utilisation de l'objet.");
+            DisplayInventoryMenu(player, scanner);
+            return;
+        }
     }
 }
 

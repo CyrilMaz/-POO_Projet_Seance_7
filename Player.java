@@ -28,9 +28,9 @@ public class Player {
     this.credits = 0;
 
     // inventaire de départ
-    inventory.put("Potion", 3);
-    inventory.put("Revive", 1);
-    inventory.put("Capture", 2);
+    inventory.put("Potion de soin", 3);
+    inventory.put("Potion de resurrection", 1);
+    inventory.put("Objet de capture", 2);
 
     // génération d'une équipe de 3 monstres aléatoires
     for (int i = 0; i < 3; i++) {
@@ -70,18 +70,19 @@ public class Player {
     Monsters m = team.get(teamIndex);
 
     switch(item) {
-      case "Potion":
+      case "Potion de soin":
         if (!m.isAlive()) return false;
+          if (m.getHp() >= m.getMaxHp()) return false; // empêche l'utilisation si déjà full HP
         m.heal(20);
         consumeItem(item);
         return true;
-      case "Revive":
+      case "Potion de resurrection":
         if (m.isAlive()) return false;
         // remet la moitié des PV max
         m.heal(m.getMaxHp() / 2);
         consumeItem(item);
         return true;
-      case "Capture":
+      case "Objet de capture":
         // tentative de capture d'un monstre adverse : ici on applique seulement si cible est non vivante??
         // pour l'usage hors combat on autorise la capture si le monstre est faible (<50% HP)
         if (m.getHp() > m.getMaxHp() / 2) return false;

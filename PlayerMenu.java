@@ -3,6 +3,7 @@
   ########################################################################*/
 import java.util.Scanner;
 public class PlayerMenu {
+    private static Player currentPlayer = null;
     // constructeur
     public PlayerMenu() {
         DisplayPlayerMenu();
@@ -11,6 +12,9 @@ public class PlayerMenu {
     // méthode pour afficher le menu du joueur
     public void DisplayPlayerMenu() {
         Scanner scanner = new Scanner(System.in);
+        // joueur courant (créé une seule fois et réutilisé)
+        if (currentPlayer == null) currentPlayer = new Player("Joueur", "Equipe");
+        Player player = currentPlayer;
         // boolean BOOL_DisplayPlayerMenu = true; // il n'y a pas besoin de faire une boucle pour l'affichage, puisque chaques actions de tous les menus dirigent vers un autre menu.
         // while (BOOL_DisplayPlayerMenu) {
         System.out.println("");
@@ -26,6 +30,7 @@ public class PlayerMenu {
             // 1. Attaquer un monstre
             case 1:
                 System.out.println("Attaque d'un monstre...");
+                // AttackMenu attackMenu = new AttackMenu();
                 // Logique pour attaquer un monstre
                 // BOOL_DisplayPlayerMenu = false;
                 break;
@@ -33,13 +38,17 @@ public class PlayerMenu {
             // 2. Inventaire
             case 2:
                 System.out.println("Ouverture de l'inventaire...");
-                // Logique pour afficher l'inventaire
+                InventoryMenu inventoryMenu = new InventoryMenu();
+                // consommer le saut de ligne laissé par nextInt()
+                if (scanner.hasNextLine()) scanner.nextLine();
+                inventoryMenu.DisplayInventoryMenu(player, scanner);
                 // BOOL_DisplayPlayerMenu = false;
                 break;
 
             // 3. Retour au menu principal
             case 3:
                 System.out.println("Retour au menu principal...");
+                MainMenu.DisplayMainMenu();
                 // BOOL_DisplayPlayerMenu = false;
                 break;
 

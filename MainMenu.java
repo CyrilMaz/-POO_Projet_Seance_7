@@ -33,14 +33,17 @@ public class MainMenu {
 
             // 2. Mon équipe
             case 2:
+                // MonstersMenu monstersMenu = new MonstersMenu();
                 break;
 
             // 3. Mon joueur
             case 3:
+                PlayerMenu playerMenu = new PlayerMenu();
                 break;
 
             // 4. Boutique
             case 4:
+                StoreMenu storeMenu = new StoreMenu();
                 break;
 
             // 5. Quitter
