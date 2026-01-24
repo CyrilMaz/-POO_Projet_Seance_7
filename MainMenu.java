@@ -52,7 +52,7 @@ public class MainMenu {
             default:
                 System.out.println("Option invalide, veuillez réessayer");
         }
+        scanner.close();
     }
-    scanner.close();
 }            
                         
