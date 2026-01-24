@@ -33,7 +33,8 @@ public class MainMenu {
 
             // 2. Mon équipe
             case 2:
-                // MonstersMenu monstersMenu = new MonstersMenu();
+                // utilise le joueur courant exposé par PlayerMenu
+                new MonstersMenu(PlayerMenu.getCurrentPlayer(), scanner);
                 break;
 
             // 3. Mon joueur

@@ -44,6 +44,8 @@ public class MonstersMenu {
             switch (choice) {
                 case 4:
                     running = false;
+                    System.out.println("Retour au menu principal...");
+                    MainMenu.DisplayMainMenu();
                     break;
 
                 default:

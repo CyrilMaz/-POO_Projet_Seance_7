@@ -4,6 +4,10 @@
 import java.util.Scanner;
 public class PlayerMenu {
     private static Player currentPlayer = null;
+    public static Player getCurrentPlayer() {
+        if (currentPlayer == null) currentPlayer = new Player("Joueur", "Equipe");
+        return currentPlayer;
+    }
     // constructeur
     public PlayerMenu() {
         DisplayPlayerMenu();
