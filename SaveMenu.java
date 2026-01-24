@@ -13,6 +13,7 @@ public class SaveMenu {
         Scanner scanner = new Scanner(System.in);
         boolean BOOL_DisplaySaveMenu = true;
         while (BOOL_DisplaySaveMenu) {
+            System.out.println("");
             System.out.println("=== MENU DE SAUVEGARDE ===");
             System.out.println("1. Nouvelle partie");
             System.out.println("2. Charger une partie existante");
@@ -46,7 +47,7 @@ public class SaveMenu {
                     System.out.println("Option invalide, veuillez réessayer");
             }
         }
-        
+
     }
 }
     
