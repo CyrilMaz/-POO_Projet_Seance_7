@@ -14,7 +14,7 @@ public class Player {
   private String name;           // nom du joueur
   private String teamName;       // nom de l'équipe
   private List<Monsters> team;   // équipe de monstres (taille 3)
-  private Map<String,Integer> inventory; // consommables : Potion, Revive, Capture
+  private Inventory inventory; // consommables : Potion, Revive, Capture
   private int credits;           // crédits gagnés
 
   private static final Random RNG = new Random();
@@ -24,13 +24,13 @@ public class Player {
     this.name = (name == null || name.isEmpty()) ? "Joueur" : name;
     this.teamName = (teamName == null || teamName.isEmpty()) ? "Equipe" : teamName;
     this.team = new ArrayList<>();
-    this.inventory = new HashMap<>();
+    this.inventory = new Inventory();
     this.credits = 0;
 
     // inventaire de départ
-    inventory.put("Potion de soin", 3);
-    inventory.put("Potion de resurrection", 1);
-    inventory.put("Objet de capture", 2);
+    inventory.addItem("Potion de soin", 3);
+    inventory.addItem("Potion de resurrection", 1);
+    inventory.addItem("Objet de capture", 2);
 
     // génération d'une équipe de 3 monstres aléatoires
     for (int i = 0; i < 3; i++) {
@@ -61,14 +61,12 @@ public class Player {
   public String getName() { return name; }
   public String getTeamName() { return teamName; }
   public List<Monsters> getTeam() { return Collections.unmodifiableList(team); }
-  public Map<String,Integer> getInventory() { return Collections.unmodifiableMap(inventory); }
+  public Map<String,Integer> getInventory() { return inventory.getItems(); }
   public int getCredits() { return credits; }
 
   // Ajoute des items à l'inventaire (utilisé par la boutique)
   public void addItem(String key, int amount) {
-    if (key == null || amount <= 0) return;
-    int prev = inventory.getOrDefault(key, 0);
-    inventory.put(key, prev + amount);
+    inventory.addItem(key, amount);
   }
 
   // Gère dynamiquement l'équipe : ajout/suppression de monstres
@@ -98,16 +96,11 @@ public class Player {
   }
 
   // Utilitaires inventaire
-  private boolean consumeItem(String key) {
-    Integer c = inventory.getOrDefault(key, 0);
-    if (c <= 0) return false;
-    inventory.put(key, c - 1);
-    return true;
-  }
+  // consumeItem delegated to Inventory
 
   // Utiliser un objet de l'inventaire sur un monstre de l'équipe (index 0..2)
   public boolean useItemOnTeam(String item, int teamIndex) {
-    if (!inventory.containsKey(item) || inventory.get(item) <= 0) return false;
+    if (inventory.getQuantity(item) <= 0) return false;
     if (teamIndex < 0 || teamIndex >= team.size()) return false;
     Monsters m = team.get(teamIndex);
 
@@ -116,13 +109,13 @@ public class Player {
         if (!m.isAlive()) return false;
           if (m.getHp() >= m.getMaxHp()) return false; // empêche l'utilisation si déjà full HP
         m.heal(20);
-        consumeItem(item);
+        inventory.consumeItem(item);
         return true;
       case "Potion de resurrection":
         if (m.isAlive()) return false;
         // remet la moitié des PV max
         m.heal(m.getMaxHp() / 2);
-        consumeItem(item);
+        inventory.consumeItem(item);
         return true;
       case "Objet de capture":
         // tentative de capture d'un monstre adverse : ici on applique seulement si cible est non vivante??
@@ -132,10 +125,10 @@ public class Player {
         boolean success = RNG.nextDouble() < 0.35; // 35% chance
         if (success) {
           // on considère que capture transforme l'objet en potion (exemple) : ici juste consomme
-          consumeItem(item);
+          inventory.consumeItem(item);
           return true;
         }
-        consumeItem(item);
+        inventory.consumeItem(item);
         return false;
       default:
         return false;
@@ -189,7 +182,7 @@ public class Player {
       fw.write("TeamName:" + teamName + "\n");
       fw.write("Credits:" + credits + "\n");
       fw.write("Inventory:\n");
-      for (Map.Entry<String,Integer> e : inventory.entrySet()) fw.write(e.getKey() + ":" + e.getValue() + "\n");
+      for (Map.Entry<String,Integer> e : inventory.getItems().entrySet()) fw.write(e.getKey() + ":" + e.getValue() + "\n");
       fw.write("Team:\n");
       for (Monsters m : team) fw.write(m.toString() + "\n");
       return true;

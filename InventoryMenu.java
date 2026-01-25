@@ -72,16 +72,25 @@ public class InventoryMenu {
             System.out.println((idx + 1) + ". " + m.getName() + " - HP: " + m.getHp() + "/" + m.getMaxHp());
         }
 
+        int targetBackOption = team.size() + 1;
+        System.out.println(targetBackOption + ". Retour");
         System.out.print("Choisissez le numéro du monstre cible: ");
-        int target;
+        int rawTarget;
         try {
-            target = Integer.parseInt(scanner.nextLine().trim()) - 1;
+            rawTarget = Integer.parseInt(scanner.nextLine().trim());
         } catch (NumberFormatException ex) {
             System.out.println("Index invalide.");
             DisplayInventoryMenu(player, scanner);
             return;
         }
 
+        if (rawTarget == targetBackOption) {
+            System.out.println("Retour à l'inventaire...");
+            DisplayInventoryMenu(player, scanner);
+            return;
+        }
+
+        int target = rawTarget - 1;
         if (target < 0 || target >= team.size()) {
             System.out.println("Index de cible invalide.");
             DisplayInventoryMenu(player, scanner);
