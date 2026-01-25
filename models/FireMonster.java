@@ -1,4 +1,6 @@
 /* FireMonster: applique les règles élémentaires via polymorphisme */
+package models;
+
 public class FireMonster extends Monsters {
     public FireMonster(String name, Element element, int maxHp, int attackPower) {
         super(name, element, maxHp, attackPower);

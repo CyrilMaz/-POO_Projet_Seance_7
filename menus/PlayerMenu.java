@@ -1,12 +1,19 @@
 /*########################################################################
   # JAVA ARENA - Fichier PlayerMenu : permet l'affichage du menu joueur  #
   ########################################################################*/
+package menus;
+
+import models.*;
 import java.util.Scanner;
+
 public class PlayerMenu {
     private static Player currentPlayer = null;
     public static Player getCurrentPlayer() {
         if (currentPlayer == null) currentPlayer = new Player("Joueur", "Equipe");
         return currentPlayer;
+    }
+    public static void setCurrentPlayer(Player p) {
+        currentPlayer = p;
     }
     // constructeur
     public PlayerMenu() {

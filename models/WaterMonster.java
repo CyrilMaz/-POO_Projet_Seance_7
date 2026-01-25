@@ -1,4 +1,6 @@
 /* WaterMonster: applique les règles élémentaires via polymorphisme */
+package models;
+
 public class WaterMonster extends Monsters {
     public WaterMonster(String name, Element element, int maxHp, int attackPower) {
         super(name, element, maxHp, attackPower);

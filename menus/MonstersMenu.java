@@ -1,6 +1,9 @@
 /*#########################################################################
   # JAVA ARENA - Fichier MonstersMenu : affichage et actions sur l'équipe #
   #########################################################################*/
+package menus;
+
+import models.*;
 import java.util.List;
 import java.util.Scanner;
 

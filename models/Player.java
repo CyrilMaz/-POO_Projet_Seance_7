@@ -1,11 +1,12 @@
 /*#############################################################################
   # JAVA ARENA - Fichier Player : classe joueur avec équipe, inventaire etc.  #
   #############################################################################*/
+package models;
+
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
@@ -189,5 +190,15 @@ public class Player {
     } catch (IOException ex) {
       return false;
     }
+  }
+
+  // Factory method pour créer un joueur à partir de données chargées (utilisé par SaveManager)
+  public static Player createFromLoad(String name, String teamName, int credits, List<Monsters> loadedTeam, Inventory loadedInv) {
+    Player p = new Player(name, teamName);
+    p.team.clear();
+    p.team.addAll(loadedTeam);
+    p.inventory = loadedInv;
+    p.credits = credits;
+    return p;
   }
 }

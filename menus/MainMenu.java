@@ -1,7 +1,9 @@
 /*########################################################################################################
 # JAVA ARENA - Fichier DisplayMainMenu : permet l'affichage du menu principal ( appellé au démarrage ) #
 ########################################################################################################*/
+package menus;
 
+import models.*;
 import java.util.Scanner;
 
 
@@ -30,7 +32,7 @@ public class MainMenu {
             // 1. Commencer ou charger une partie existante
             case 1:
                 // appelle de la méthode pour afficher le menu de sauvegarde
-                SaveMenu saveMenu = new SaveMenu();
+                new SaveMenu();
                 break;
 
             // 2. Mon équipe
@@ -41,7 +43,7 @@ public class MainMenu {
 
             // 3. Mon joueur
             case 3:
-                PlayerMenu playerMenu = new PlayerMenu();
+                new PlayerMenu();
                 break;
 
             // 4. Boutique

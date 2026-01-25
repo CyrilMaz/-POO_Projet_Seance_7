@@ -1,6 +1,9 @@
 /*##############################################################################
   # JAVA ARENA - Fichier InventoryMenu : permet l'affichage du menu inventaire #
   ##############################################################################*/
+package menus;
+
+import models.*;
 import java.util.Map;
 import java.util.Scanner;
 
@@ -46,7 +49,6 @@ public class InventoryMenu {
 
         if (choiceNum == backOption) {
             System.out.println("Retour au menu du joueur...");
-            PlayerMenu playerMenu = new PlayerMenu();
             return;
         }
         if (choiceNum < 1 || choiceNum > items.size()) {

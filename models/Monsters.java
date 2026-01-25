@@ -1,6 +1,8 @@
 /*#####################################################################################
   # JAVA ARENA - Fichier Monsters : permet la création de monstres avec ses attributs #
   #####################################################################################*/
+package models;
+
 public class Monsters {
     public enum Element { FEU, EAU, PLANTE }
 

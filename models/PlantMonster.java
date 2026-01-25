@@ -1,4 +1,6 @@
 /* PlantMonster: applique les règles élémentaires via polymorphisme */
+package models;
+
 public class PlantMonster extends Monsters {
     public PlantMonster(String name, Element element, int maxHp, int attackPower) {
         super(name, element, maxHp, attackPower);

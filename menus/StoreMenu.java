@@ -1,6 +1,9 @@
 /*#######################################################################
   # JAVA ARENA - Fichier StoreMenu : permet l'affichage du menu magasin #
   #######################################################################*/
+package menus;
+
+import models.*;
 import java.util.Scanner;
 
 public class StoreMenu {
