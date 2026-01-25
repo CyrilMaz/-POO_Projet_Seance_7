@@ -103,7 +103,6 @@ public class MainMenu {
                 System.out.println("Option invalide, veuillez réessayer");
                 MainMenu.DisplayMainMenu();
         }
-        scanner.close();
+        // Ne pas fermer le scanner car il est partagé entre les menus
     }
-}            
-                        
+}

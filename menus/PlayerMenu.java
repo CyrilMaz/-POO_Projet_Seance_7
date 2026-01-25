@@ -40,10 +40,9 @@ public class PlayerMenu {
         switch (choice) {
             // 1. Attaquer un monstre
             case 1:
-                System.out.println("Attaque d'un monstre...");
-                // AttackMenu attackMenu = new AttackMenu();
-                // Logique pour attaquer un monstre
-                // BOOL_DisplayPlayerMenu = false;
+                System.out.println("Préparation au combat...");
+                if (scanner.hasNextLine()) scanner.nextLine();
+                new FightMenu(player, scanner);
                 break;
 
             // 2. Inventaire
@@ -66,8 +65,6 @@ public class PlayerMenu {
             default:
                 System.out.println("Option invalide, veuillez réessayer");
         }
-        scanner.close();
+        // Ne pas fermer le scanner car il est partagé avec FightMenu
     }
 }
-
-    

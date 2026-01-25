@@ -12,7 +12,6 @@ public class WaterMonster extends Monsters {
         int base = getAttackPower();
         Monsters.Element def = defender.getElement();
         if (def == Monsters.Element.FEU) return base * 2; // eau > feu
-        if (def == Monsters.Element.PLANTE) return (int)Math.round(base * 0.5); // eau < plante
         return base;
     }
 }
