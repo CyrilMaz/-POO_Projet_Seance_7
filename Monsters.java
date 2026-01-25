@@ -34,6 +34,8 @@ public class Monsters {
 
     // Applique des dégâts au monstre. Retourne les dégâts effectivement appliqués.
     public int takeDamage(int damage) {
+        // si déjà KO, ne peut plus recevoir de dégâts
+        if (!isAlive()) return 0;
         int d = Math.max(0, damage);
         int prev = hp;
         hp = Math.max(0, hp - d);
@@ -48,11 +50,12 @@ public class Monsters {
     }
 
     
-    // Renvoie la valeur de l'attaque du monstre (pour être utilisée par d'autres classes).
-    public int attack() { return attackPower; }
+    // Renvoie la valeur de l'attaque du monstre (KO ne peut pas attaquer).
+    public int attack() { return isAlive() ? attackPower : 0; }
 
     @Override
     public String toString() {
-        return String.format("%s [%s] (HP: %d/%d, ATK: %d)", name, element, hp, maxHp, attackPower);
+        String status = isAlive() ? "" : " (KO)";
+        return String.format("%s [%s]%s (HP: %d/%d, ATK: %d)", name, element, status, hp, maxHp, attackPower);
     }
 }

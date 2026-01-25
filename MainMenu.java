@@ -23,6 +23,8 @@ public class MainMenu {
         System.out.print("Choisissez une option: ");
         
         int choice = scanner.nextInt();
+        // consommer le saut de ligne restant pour les menus suivants
+        if (scanner.hasNextLine()) scanner.nextLine();
         
         switch (choice) {
             // 1. Commencer ou charger une partie existante
@@ -44,7 +46,8 @@ public class MainMenu {
 
             // 4. Boutique
             case 4:
-                StoreMenu storeMenu = new StoreMenu();
+                // ouvrir la boutique pour le joueur courant
+                new StoreMenu(PlayerMenu.getCurrentPlayer(), scanner);
                 break;
 
             // 5. Quitter
@@ -53,8 +56,50 @@ public class MainMenu {
                 // BOOL_DisplayMainMenu = false;
                 break;
 
+
+            /*########################################################
+              # JAVA ARENA - Fichier MainMenu : ACTION ADMIN / DEBUG #
+              ########################################################*/
+            
+            case 99:
+                System.out.println("");
+                System.out.println("=== MENU ADMIN / DEBUG ===");
+                System.out.println("1. Ajouter 50 crédits au joueur");
+                System.out.println("2. Ajouter une potion de soin à l'inventaire");
+                System.out.println("3. Soigner toute l'équipe");
+                System.out.print("Choisissez une option: ");
+                
+                int adminChoice = scanner.nextInt();
+                if (scanner.hasNextLine()) scanner.nextLine();
+                Player adminPlayer = PlayerMenu.getCurrentPlayer();
+                
+                switch (adminChoice) {
+                    case 1:
+                        adminPlayer.addCredits(50);
+                        System.out.println("50 crédits ajoutés. Total crédits: " + adminPlayer.getCredits());
+                        MainMenu.DisplayMainMenu();
+                        break;
+                    case 2:
+                        adminPlayer.addItem("Potion de soin", 1);
+                        System.out.println("Potion de soin ajoutée à l'inventaire.");
+                        MainMenu.DisplayMainMenu();
+                        break;
+                    case 3:
+                        for (Monsters m : adminPlayer.getTeam()) {
+                            m.heal(m.getMaxHp());
+                        }
+                        System.out.println("Toute l'équipe a été soignée.");
+                        MainMenu.DisplayMainMenu();
+                        break;
+                    default:
+                        System.out.println("Option invalide, veuillez réessayer");
+                        MainMenu.DisplayMainMenu();
+                }
+                break;
+            
             default:
                 System.out.println("Option invalide, veuillez réessayer");
+                MainMenu.DisplayMainMenu();
         }
         scanner.close();
     }

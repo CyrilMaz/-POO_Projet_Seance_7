@@ -55,6 +55,27 @@ public class Player {
   public Map<String,Integer> getInventory() { return Collections.unmodifiableMap(inventory); }
   public int getCredits() { return credits; }
 
+  // Ajoute des items à l'inventaire (utilisé par la boutique)
+  public void addItem(String key, int amount) {
+    if (key == null || amount <= 0) return;
+    int prev = inventory.getOrDefault(key, 0);
+    inventory.put(key, prev + amount);
+  }
+
+  // Débite des crédits si possible, retourne true si débité
+  public boolean spendCredits(int amount) {
+    if (amount <= 0) return false;
+    if (credits < amount) return false;
+    credits -= amount;
+    return true;
+  }
+
+  // Ajoute des crédits au joueur (utilisé par le menu admin/debug)
+  public void addCredits(int amount) {
+    if (amount <= 0) return;
+    credits += amount;
+  }
+
   // Utilitaires inventaire
   private boolean consumeItem(String key) {
     Integer c = inventory.getOrDefault(key, 0);
