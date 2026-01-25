@@ -10,6 +10,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import utils.MonsterNameLoader;
 
 public class Player {
   private String name;           // nom du joueur
@@ -43,7 +44,7 @@ public class Player {
   private Monsters generateRandomMonster() {
     Monsters.Element[] elems = Monsters.Element.values();
     Monsters.Element e = elems[RNG.nextInt(elems.length)];
-    String mName = e.toString().charAt(0) + e.toString().substring(1).toLowerCase() + " Monstre";
+    String mName = MonsterNameLoader.getRandomName(e);
     int maxHp = 20 + RNG.nextInt(31); // 20..50
     int atk = 5 + RNG.nextInt(11);    // 5..15
     switch (e) {
@@ -61,6 +62,9 @@ public class Player {
   // Accesseurs
   public String getName() { return name; }
   public String getTeamName() { return teamName; }
+  public void setTeamName(String teamName) { 
+    this.teamName = (teamName == null || teamName.isEmpty()) ? "Equipe" : teamName; 
+  }
   public List<Monsters> getTeam() { return Collections.unmodifiableList(team); }
   public Map<String,Integer> getInventory() { return inventory.getItems(); }
   public int getCredits() { return credits; }

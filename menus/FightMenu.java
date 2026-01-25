@@ -4,6 +4,7 @@
 package menus;
 
 import models.*;
+import utils.MonsterNameLoader;
 import java.util.Scanner;
 import java.util.Random;
 
@@ -44,7 +45,7 @@ public class FightMenu {
     private Monsters generateRandomEnemy() {
         Monsters.Element[] elems = Monsters.Element.values();
         Monsters.Element e = elems[RNG.nextInt(elems.length)];
-        String name = "Monstre Sauvage";
+        String name = MonsterNameLoader.getRandomName(e);
         int maxHp = 30 + RNG.nextInt(41); // 30..70
         int atk = 8 + RNG.nextInt(13);    // 8..20
 
