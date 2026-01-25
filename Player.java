@@ -71,6 +71,18 @@ public class Player {
     inventory.put(key, prev + amount);
   }
 
+  // Gère dynamiquement l'équipe : ajout/suppression de monstres
+  public void addMonster(Monsters m) {
+    if (m == null) return;
+    team.add(m);
+  }
+
+  // Supprime et retourne le monstre à l'index donné, ou null si invalide
+  public Monsters removeMonster(int index) {
+    if (index < 0 || index >= team.size()) return null;
+    return team.remove(index);
+  }
+
   // Débite des crédits si possible, retourne true si débité
   public boolean spendCredits(int amount) {
     if (amount <= 0) return false;
