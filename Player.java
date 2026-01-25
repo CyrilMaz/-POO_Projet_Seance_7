@@ -45,7 +45,16 @@ public class Player {
     String mName = e.toString().charAt(0) + e.toString().substring(1).toLowerCase() + " Monstre";
     int maxHp = 20 + RNG.nextInt(31); // 20..50
     int atk = 5 + RNG.nextInt(11);    // 5..15
-    return new Monsters(mName, e, maxHp, atk);
+    switch (e) {
+      case FEU:
+        return new FireMonster(mName, e, maxHp, atk);
+      case EAU:
+        return new WaterMonster(mName, e, maxHp, atk);
+      case PLANTE:
+        return new PlantMonster(mName, e, maxHp, atk);
+      default:
+        return new Monsters(mName, e, maxHp, atk);
+    }
   }
 
   // Accesseurs
@@ -133,11 +142,17 @@ public class Player {
     Monsters ally = team.get(idx);
 
     while (ally.isAlive() && enemy.isAlive()) {
-      // l'allié attaque
-      enemy.takeDamage(ally.attack());
+      // l'allié attaque (polymorphisme pour le calcul de dégâts selon le type)
+      int dmgA = ally.damageAgainst(enemy);
+      int dealtA = enemy.takeDamage(dmgA);
+      System.out.println(ally.getName() + " inflige " + dealtA + " dégâts à " + enemy.getName() + " (HP: " + enemy.getHp() + "/" + enemy.getMaxHp() + ")");
+      if (dmgA > ally.getAttackPower()) System.out.println("Très efficace (x2) !");
+      else if (dmgA < ally.getAttackPower()) System.out.println("Effet faible (x0.5)...");
       if (!enemy.isAlive()) break;
       // l'ennemi attaque
-      ally.takeDamage(enemy.attack());
+      int dmgE = enemy.damageAgainst(ally);
+      int dealtE = ally.takeDamage(dmgE);
+      System.out.println(enemy.getName() + " inflige " + dealtE + " dégâts à " + ally.getName() + " (HP: " + ally.getHp() + "/" + ally.getMaxHp() + ")");
       if (!ally.isAlive()) {
         // chercher un autre allié vivant
         idx = -1;

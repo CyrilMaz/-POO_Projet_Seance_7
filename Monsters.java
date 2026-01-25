@@ -58,4 +58,13 @@ public class Monsters {
         String status = isAlive() ? "" : " (KO)";
         return String.format("%s [%s]%s (HP: %d/%d, ATK: %d)", name, element, status, hp, maxHp, attackPower);
     }
+    /**
+     * Calcule les dégâts infligés par cet attaquant sur le défenseur.
+     * Par défaut (classe de base) renvoie la puissance d'attaque (sans modificateur).
+     * Les sous-classes peuvent redéfinir cette méthode pour appliquer des modificateurs élémentaires.
+     */
+    public int damageAgainst(Monsters defender) {
+        if (!isAlive()) return 0;
+        return getAttackPower();
+    }
 }
