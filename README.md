@@ -11,6 +11,9 @@
 - En réalité, ces erreurs ne sont pas bloquantes pour le bon fonctionnement du jeu, 
 il s'agit seulement d'un avertissement disant que lorsque le code est compilé via **javac *.java** les fichiers dans les sous-dossiers sont considérés comme étant à la racine, les packages ne sont donc pas pris en compte.
 
+# Screenshots
+- des screenshots du projet sont disponible dans \docs\
+
 
 # Arborescence
 
