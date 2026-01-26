@@ -1,6 +1,5 @@
 package models;
 
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -25,6 +24,6 @@ public class Inventory {
   }
 
   public Map<String,Integer> getItems() {
-    return Collections.unmodifiableMap(items);
+    return items; // map mutable retournée pour permettre les mises à jour directes si nécessaire
   }
 }

@@ -67,6 +67,8 @@ public class Player {
   }
   public List<Monsters> getTeam() { return Collections.unmodifiableList(team); }
   public Map<String,Integer> getInventory() { return inventory.getItems(); }
+  public int getItemQuantity(String item) { return inventory.getQuantity(item); }
+  public boolean consumeItem(String item) { return inventory.consumeItem(item); }
   public int getCredits() { return credits; }
 
   // Ajoute des items à l'inventaire (utilisé par la boutique)
@@ -100,9 +102,6 @@ public class Player {
     credits += amount;
   }
 
-  // Utilitaires inventaire
-  // consumeItem delegated to Inventory
-
   // Utiliser un objet de l'inventaire sur un monstre de l'équipe (index 0..2)
   public boolean useItemOnTeam(String item, int teamIndex) {
     if (inventory.getQuantity(item) <= 0) return false;
@@ -123,17 +122,7 @@ public class Player {
         inventory.consumeItem(item);
         return true;
       case "Objet de capture":
-        // tentative de capture d'un monstre adverse : ici on applique seulement si cible est non vivante??
-        // pour l'usage hors combat on autorise la capture si le monstre est faible (<50% HP)
-        if (m.getHp() > m.getMaxHp() / 2) return false;
-        // capture réussie selon probabilité
-        boolean success = RNG.nextDouble() < 0.35; // 35% chance
-        if (success) {
-          // on considère que capture transforme l'objet en potion (exemple) : ici juste consomme
-          inventory.consumeItem(item);
-          return true;
-        }
-        inventory.consumeItem(item);
+        // capture gérée uniquement en combat (FightMenu), rien à faire ici
         return false;
       default:
         return false;

@@ -147,8 +147,8 @@ public class FightMenu {
         }
 
         // Vérifier si le joueur a un objet de capture
-        Integer captureItems = player.getInventory().get("Objet de capture");
-        if (captureItems == null || captureItems <= 0) {
+        int captureItems = player.getItemQuantity("Objet de capture");
+        if (captureItems <= 0) {
             System.out.println("Vous n'avez pas d'objet de capture !");
             System.out.println("");
             displayFightMenu();
@@ -162,10 +162,10 @@ public class FightMenu {
         double hpPercent = (double) enemyMonster.getHp() / enemyMonster.getMaxHp() * 100;
 
         // Consommer l'objet de capture
-        player.getInventory().put("Objet de capture", captureItems - 1);
+        player.consumeItem("Objet de capture");
         System.out.println("Vous utilisez un Objet de capture. (Restant: " + (captureItems - 1) + ")");
 
-        if (hpPercent > 30) {
+        if (hpPercent >= 30) {
             System.out.println("Échec ! " + enemyMonster.getName() + " a encore " + String.format("%.0f", hpPercent) + "% de ses PV.");
             System.out.println("Affaiblissez-le en dessous de 30% pour le capturer !");
             System.out.println("");

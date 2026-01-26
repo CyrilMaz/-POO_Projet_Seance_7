@@ -1,7 +1,8 @@
-PLAYER,Joueur,negro,0
+PLAYER,Joueur,�quipe trop g�nial de monstre hihi haha qu'est-ce qu'on s'amuse � tester les limites de caract�re d'un nom d'�quipe sur un jeu cod� en java,15
 INV,Potion de soin,3
-INV,Objet de capture,2
+INV,Objet de capture,0
 INV,Potion de resurrection,1
-MON,PlantMonster,Verdolis,50,50,10
+MON,PlantMonster,Verdolis,50,10,10
 MON,WaterMonster,Vaguos,21,21,12
 MON,FireMonster,Ardentis,36,36,5
+MON,PlantMonster,Verdolis,52,12,10
