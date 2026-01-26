@@ -55,7 +55,7 @@ public class Player {
       case PLANTE:
         return new PlantMonster(mName, e, maxHp, atk);
       default:
-        return new Monsters(mName, e, maxHp, atk);
+        return new FireMonster(mName, Monsters.Element.FEU, maxHp, atk);
     }
   }
 

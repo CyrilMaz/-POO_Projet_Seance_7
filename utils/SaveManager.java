@@ -105,7 +105,7 @@ public class SaveManager {
                   break;
                 default:
                   el = Monsters.Element.FEU;
-                  mon = new Monsters(mName, el, maxHp, atk);
+                  mon = new FireMonster(mName, el, maxHp, atk);
               }
 
               // Ajuste les PV actuels

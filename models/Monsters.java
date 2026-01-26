@@ -3,7 +3,7 @@
   #####################################################################################*/
 package models;
 
-public class Monsters {
+public abstract class Monsters {
     public enum Element { FEU, EAU, PLANTE }
 
     private String name;        // nom du monstre
@@ -14,7 +14,7 @@ public class Monsters {
 
 
     // Constructeur principal : initialise le monstre avec nom, élément, PV max et puissance d'attaque.
-    public Monsters(String name, Element element, int maxHp, int attackPower) {
+    protected Monsters(String name, Element element, int maxHp, int attackPower) {
         this.name = (name == null || name.isEmpty()) ? "Monstre" : name;
         this.element = (element == null) ? Element.FEU : element;
         this.maxHp = Math.max(1, maxHp);

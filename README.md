@@ -2,6 +2,16 @@
 # JAVA ARENA - README #
 # ################### #
 
+# ######################### #
+# JAVA ARENA - /!\ Note /!\ #
+# ######################### #
+
+- Il est possible qu'il y est une erreur affiché par votre éditeur de code pour chaques packages de chaques fichiers ainsi que quelques imports.
+
+- En réalité, ces erreurs ne sont pas bloquantes pour le bon fonctionnement du jeu, 
+il s'agit seulement d'un avertissement disant que lorsque le code est compilé via **javac *.java** les fichiers dans les sous-dossiers sont considérés comme étant à la racine, les packages ne sont donc pas pris en compte.
+
+
 # Arborescence
 
 #   Main.java              # Point d'entree de l'application
@@ -48,9 +58,54 @@
 # JAVA ARENA - Guide d'utilisation #
 # ################################ #
 
-# Pour se déplacer entre les menus il suffit de rentrer dans le terminal le némuro associé à l'action affiché dans la liste d'action du dernier menu. Voici un schema des menus, des liens et des actions possibles : 
-![Apercu du jeu](docs/Untitled-2026-01-09-0900.png)
 
+# A. Le Bestiaire & Les Combats
+
+1. Le jeu comporte plusieurs espèces de monstres, chacune liée à un élément
+    (Feu, Eau, Plante).
+
+2. Chaque monstre possède des caractéristiques propres : Nom, Points de Vie (PV)
+    actuels, PV Max, et Puissance d'attaque.
+
+3. Le système de combat respecte une mécanique de "Pierre-Feuille-Ciseaux" :
+    ○ L'Eau est efficace contre le Feu.
+    ○ Le Feu est efficace contre la Plante.
+    ○ La Plante est efficace contre l'Eau.
+    ○ Une attaque efficace inflige le double des dégâts normaux.
+
+4. Un monstre dont les PV tombent à 0 est considéré comme KO. Il ne peut plus ni
+    attaquer, ni être attaqué (donc changement de monstre ou potion obligatoire).
+
+
+# B. Le Dresseur (Joueur)
+
+1. Le joueur possède une équipe à qui il peut donner un nom depuis le menu de son équipe. Elle contient
+    3 monstres sélectionnés aléatoirement lors de la création de l’équipe.
+
+2. Le joueur possède un inventaire contenant des consommables (ex: Potions de soin,
+    résurrection et outils de capture).
+
+3. Le joueur possède des crédits (qu’ils gagnent en tuant des monstres)
+
+4. Le joueur peut :
+    ○ Lancer un combat contre un monstre aléatoire.
+    ○ Utiliser un objet de son inventaire sur un de ses monstres.
+    ○ Sauvegarder sa progression.
+
+# C. Interface Utilisateur
+- Le programme est utilisable via la console. Un menu principal permet de :
+
+1. Commencer une nouvelle partie ou Charger une partie existante (lorsque le joeur fait une nouvelle partie,
+    il déclenche une sélection aléatoire de ses 3 monstres). S'il fait une nouvelle partie, il écrase l’ancienne sauvegarde.
+
+2. Afficher l'état de l'équipe (PV restants par monstres).
+
+3. Boutique pour acheter potions et outils capture.
+
+4. Lancer des actions (Menu “Mon joueur” ou “Mon équipe”, Quitter avec possibilité de
+    sauvegarder).
+
+![Apercu du jeu](docs/Untitled-2026-01-09-0900.png)
 
 
 
@@ -75,6 +130,7 @@
 # JAVA ARENA - Support #
 # #################### #
 
+- Tous les dossiers contiennent chacun un README.md contenenant une arborescence et quelques explications si nécessaire.
 # Le Projet - JAVA ARENA - est disponible sur le repositoire GitHub : https://github.com/CyrilMaz/-POO_Projet_Seance_7.git
 
 

@@ -57,7 +57,7 @@ public class FightMenu {
             case PLANTE:
                 return new PlantMonster(name, e, maxHp, atk);
             default:
-                return new Monsters(name, e, maxHp, atk);
+                return new FireMonster(name, Monsters.Element.FEU, maxHp, atk);
         }
     }
 

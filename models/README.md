@@ -14,4 +14,3 @@
 #   └── README.md          # \
 
 # La logique des règles élémentaires ( 2x dégats contre un élément : FEU -> PLANTE -> EAU -> FEU ) se fait dans les fichiers d'instanciation des monstres : PlantMonster.java ; WaterMonster.java ; FireMonster.java
-
