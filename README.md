@@ -9,7 +9,7 @@
 - Il est possible qu'il y est une erreur affiché par votre éditeur de code pour chaques packages de chaques fichiers ainsi que quelques imports.
 
 - En réalité, ces erreurs ne sont pas bloquantes pour le bon fonctionnement du jeu, 
-il s'agit seulement d'un avertissement disant que lorsque le code est compilé via **javac *.java** les fichiers dans les sous-dossiers sont considérés comme étant à la racine, les packages ne sont donc pas pris en compte.
+il s'agit seulement d'un avertissement disant que lorsque le code est compilé via **javac *.java** les fichiers dans les sous-dossiers sont considérés comme étant à la racine, les packages ne sont donc pas pris en compte. Il faut donc utiliser **> javac Main.java .\menus\*.java .\models\*.java .\utils\*.java**
 
 # Screenshots
 - des screenshots du projet sont disponible dans \docs\

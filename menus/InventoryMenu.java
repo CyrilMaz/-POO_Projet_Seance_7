@@ -49,6 +49,7 @@ public class InventoryMenu {
 
         if (choiceNum == backOption) {
             System.out.println("Retour au menu du joueur...");
+            MainMenu.DisplayMainMenu();
             return;
         }
         if (choiceNum < 1 || choiceNum > items.size()) {
@@ -102,7 +103,7 @@ public class InventoryMenu {
         boolean result = player.useItemOnTeam(selectedItem, target);
         if (result) {
             System.out.println("Objet utilisé avec succès. Retour au menu principal...");
-            MainMenu.DisplayMainMenu();
+            DisplayInventoryMenu(player, scanner);
             return;
         } else {
             System.out.println("Échec de l'utilisation de l'objet.");
