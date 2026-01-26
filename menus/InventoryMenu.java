@@ -49,7 +49,7 @@ public class InventoryMenu {
 
         if (choiceNum == backOption) {
             System.out.println("Retour au menu du joueur...");
-            MainMenu.DisplayMainMenu();
+            new PlayerMenu();
             return;
         }
         if (choiceNum < 1 || choiceNum > items.size()) {
