@@ -1,1 +1,11 @@
+# Fichiers compilés
 *.class
+
+# Fichiers de configuration IDE (VS Code / Eclipse)
+.project
+.classpath
+.settings/
+bin/
+
+# Sauvegarde du jeu (optionnel, décommenter si tu ne veux pas la versionner)
+# savegame.csv
