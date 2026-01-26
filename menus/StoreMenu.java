@@ -50,6 +50,7 @@ public class StoreMenu {
                 break;
             case 4:
                 System.out.println("Retour au menu principal...");
+                MainMenu.DisplayMainMenu();
                 return;
             default:
                 System.out.println("Option invalide, veuillez réessayer");
