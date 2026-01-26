@@ -6,6 +6,3 @@
 .classpath
 .settings/
 bin/
-
-# Sauvegarde du jeu (optionnel, décommenter si tu ne veux pas la versionner)
-# savegame.csv
